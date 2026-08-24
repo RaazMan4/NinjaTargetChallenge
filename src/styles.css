@@ -1,0 +1,1448 @@
+* {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body,
+  #root {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+  
+    background: #05030b;
+  
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+  }
+  
+  body {
+    overflow: hidden;
+  }
+  
+  button,
+  img {
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  button {
+    font-family: inherit;
+  }
+  
+  /* =========================
+     APP
+  ========================= */
+  
+  .app {
+    width: 100%;
+    min-height: 100vh;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    background:
+      radial-gradient(
+        circle at center,
+        #281143 0%,
+        #08030f 55%,
+        #020104 100%
+      );
+  }
+  
+  .game-wrapper {
+    width: 100%;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* =========================
+     GAME ARENA
+  ========================= */
+  
+  .game-arena {
+    position: relative;
+  
+    width: min(100vw, 520px);
+    height: min(100vh, 920px);
+  
+    aspect-ratio: 9 / 16;
+  
+    overflow: hidden;
+  
+    background: #080311;
+  
+    touch-action: none;
+  
+    box-shadow:
+      0 0 25px rgba(170, 40, 255, 0.5),
+      0 0 70px rgba(255, 70, 190, 0.18);
+  }
+  
+  .dojo-background {
+    position: absolute;
+  
+    inset: 0;
+  
+    width: 100%;
+    height: 100%;
+  
+    object-fit: cover;
+  
+    pointer-events: none;
+  
+    z-index: 0;
+  }
+  
+  /* =========================
+     START / MENU
+  ========================= */
+  
+  .menu-screen,
+  .gameover-screen {
+    position: absolute;
+  
+    inset: 0;
+  
+    z-index: 100;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    padding: 8% 8% 5%;
+  }
+  
+  .title-panel {
+    text-align: center;
+  
+    margin-top: 3%;
+  }
+  
+  .main-title {
+    font-size: clamp(
+      34px,
+      11vw,
+      62px
+    );
+  
+    line-height: 0.9;
+  
+    font-weight: 1000;
+  
+    color: white;
+  
+    text-shadow:
+      0 0 5px white,
+      0 0 12px #ff44dd,
+      0 0 25px #8b36ff;
+  }
+  
+  .target-title {
+    margin-top: 8px;
+  
+    font-size: clamp(
+      38px,
+      13vw,
+      72px
+    );
+  
+    line-height: 0.85;
+  
+    font-weight: 1000;
+  
+    letter-spacing: 2px;
+  
+    color: #ffdf58;
+  
+    text-shadow:
+      0 4px 0 #9b2b16,
+      0 0 8px #ff792b,
+      0 0 20px #ff37c7;
+  }
+  
+  .subtitle {
+    margin-top: 14px;
+  
+    font-size: clamp(
+      12px,
+      3.7vw,
+      20px
+    );
+  
+    font-weight: 900;
+  
+    letter-spacing: 3px;
+  
+    color: #f3c8ff;
+  
+    text-shadow:
+      0 0 8px #962dff;
+  }
+  
+  /* =========================
+     START NINJACAT
+  ========================= */
+  
+  .start-cat {
+    position: absolute;
+  
+    left: 50%;
+    bottom: 16%;
+  
+    width: 55%;
+  
+    transform: translateX(-50%);
+  
+    pointer-events: none;
+  }
+  
+  .start-cat img {
+    display: block;
+  
+    width: 100%;
+  }
+  
+  /* =========================
+     BUTTONS
+  ========================= */
+  
+  .play-button {
+    position: relative;
+  
+    z-index: 150;
+  
+    min-width: 190px;
+  
+    margin-top: auto;
+    margin-bottom: 4%;
+  
+    padding: 16px 38px;
+  
+    border: 2px solid #ff72e5;
+  
+    border-radius: 16px;
+  
+    background:
+      linear-gradient(
+        180deg,
+        #c942ff,
+        #751aff
+      );
+  
+    color: white;
+  
+    font-size: 24px;
+  
+    font-weight: 1000;
+  
+    letter-spacing: 2px;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 0 8px #ff64e8,
+      0 0 25px rgba(143, 45, 255, 0.85);
+  }
+  
+  .play-button:active {
+    transform: scale(0.96);
+  }
+  
+  .menu-hint {
+    margin-bottom: 2%;
+  
+    text-align: center;
+  
+    color:
+      rgba(
+        255,
+        255,
+        255,
+        0.8
+      );
+  
+    font-size: 11px;
+  
+    font-weight: 800;
+  
+    line-height: 1.5;
+  
+    letter-spacing: 1.8px;
+  }
+  
+  /* =========================
+     HUD
+  ========================= */
+  
+  .hud {
+    position: absolute;
+  
+    top: 16px;
+    left: 14px;
+    right: 14px;
+  
+    z-index: 30;
+  
+    display: flex;
+    justify-content: space-between;
+  
+    pointer-events: none;
+  }
+  
+  .hud-box {
+    min-width: 100px;
+  
+    padding: 8px 15px;
+  
+    border:
+      2px solid
+      rgba(
+        255,
+        80,
+        220,
+        0.72
+      );
+  
+    border-radius: 14px;
+  
+    background:
+      rgba(
+        10,
+        4,
+        20,
+        0.72
+      );
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    box-shadow:
+      0 0 10px
+      rgba(
+        255,
+        50,
+        210,
+        0.5
+      );
+  }
+  
+  .hud-label {
+    font-size: 10px;
+  
+    font-weight: 900;
+  
+    letter-spacing: 2px;
+  
+    color: #f6c8ff;
+  }
+  
+  .hud-value {
+    margin-top: 2px;
+  
+    font-size: 27px;
+  
+    line-height: 1;
+  
+    font-weight: 1000;
+  
+    color: white;
+  
+    text-shadow:
+      0 0 6px #ff4ed8,
+      0 0 15px #8d39ff;
+  }
+  
+  /* =========================
+     COMBO
+  ========================= */
+  
+  .combo {
+    position: absolute;
+  
+    top: 90px;
+    left: 50%;
+  
+    z-index: 35;
+  
+    transform: translateX(-50%);
+  
+    padding: 7px 15px;
+  
+    border-radius: 999px;
+  
+    background:
+      rgba(
+        86,
+        21,
+        125,
+        0.8
+      );
+  
+    color: #fff55c;
+  
+    font-size: 18px;
+  
+    font-weight: 1000;
+  
+    text-shadow:
+      0 0 8px #ff4adf;
+  
+    pointer-events: none;
+  }
+  
+  /* =========================
+     TARGET
+  ========================= */
+  
+  .target-wrapper {
+    position: absolute;
+  
+    width: 28%;
+  
+    max-width: 145px;
+  
+    aspect-ratio: 1 / 1;
+  
+    transform:
+      translate(
+        -50%,
+        -50%
+      );
+  
+    z-index: 18;
+  
+    pointer-events: none;
+  }
+  
+  .target-image {
+    display: block;
+  
+    width: 100%;
+    height: 100%;
+  
+    object-fit: contain;
+  
+    pointer-events: none;
+  
+    filter:
+      drop-shadow(
+        0 0 8px
+        rgba(
+          255,
+          70,
+          180,
+          0.7
+        )
+      )
+      drop-shadow(
+        0 0 16px
+        rgba(
+          100,
+          60,
+          255,
+          0.4
+        )
+      );
+  
+    animation:
+      targetFloat
+      1.6s
+      ease-in-out
+      infinite;
+  }
+  
+  @keyframes targetFloat {
+    0%,
+    100% {
+      transform:
+        translateY(0);
+    }
+  
+    50% {
+      transform:
+        translateY(-5px);
+    }
+  }
+  
+  /* =========================
+     TARGET SMASH
+  ========================= */
+  
+  .smash-pieces {
+    position: absolute;
+  
+    inset: 0;
+  
+    z-index: 60;
+  
+    pointer-events: none;
+  }
+  
+  .piece {
+    position: absolute;
+  
+    inset: 0;
+  
+    width: 100%;
+    height: 100%;
+  
+    object-fit: contain;
+  
+    animation-duration: 430ms;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-out;
+  }
+  
+  /* TOP LEFT */
+  
+  .piece-1 {
+    clip-path:
+      polygon(
+        0 0,
+        50% 0,
+        50% 50%,
+        0 45%
+      );
+  
+    animation-name: smash1;
+  }
+  
+  /* TOP RIGHT */
+  
+  .piece-2 {
+    clip-path:
+      polygon(
+        50% 0,
+        100% 0,
+        100% 45%,
+        50% 50%
+      );
+  
+    animation-name: smash2;
+  }
+  
+  /* BOTTOM RIGHT */
+  
+  .piece-3 {
+    clip-path:
+      polygon(
+        100% 45%,
+        100% 100%,
+        55% 100%,
+        50% 50%
+      );
+  
+    animation-name: smash3;
+  }
+  
+  /* BOTTOM */
+  
+  .piece-4 {
+    clip-path:
+      polygon(
+        50% 50%,
+        55% 100%,
+        10% 100%
+      );
+  
+    animation-name: smash4;
+  }
+  
+  /* BOTTOM LEFT */
+  
+  .piece-5 {
+    clip-path:
+      polygon(
+        0 45%,
+        50% 50%,
+        10% 100%,
+        0 100%
+      );
+  
+    animation-name: smash5;
+  }
+  
+  @keyframes smash1 {
+    to {
+      transform:
+        translate(
+          -48px,
+          -45px
+        )
+        rotate(-35deg)
+        scale(0.75);
+  
+      opacity: 0;
+    }
+  }
+  
+  @keyframes smash2 {
+    to {
+      transform:
+        translate(
+          52px,
+          -48px
+        )
+        rotate(38deg)
+        scale(0.75);
+  
+      opacity: 0;
+    }
+  }
+  
+  @keyframes smash3 {
+    to {
+      transform:
+        translate(
+          60px,
+          40px
+        )
+        rotate(50deg)
+        scale(0.7);
+  
+      opacity: 0;
+    }
+  }
+  
+  @keyframes smash4 {
+    to {
+      transform:
+        translate(
+          15px,
+          65px
+        )
+        rotate(25deg)
+        scale(0.7);
+  
+      opacity: 0;
+    }
+  }
+  
+  @keyframes smash5 {
+    to {
+      transform:
+        translate(
+          -60px,
+          42px
+        )
+        rotate(-45deg)
+        scale(0.7);
+  
+      opacity: 0;
+    }
+  }
+  
+  /* =========================
+     IMPACT FLASH
+  ========================= */
+  
+  .impact-flash {
+    position: absolute;
+  
+    left: 50%;
+    top: 50%;
+  
+    width: 25px;
+    height: 25px;
+  
+    transform:
+      translate(
+        -50%,
+        -50%
+      );
+  
+    border-radius: 50%;
+  
+    background: white;
+  
+    box-shadow:
+      0 0 12px white,
+      0 0 28px #ff4bdd,
+      0 0 55px #783cff;
+  
+    animation:
+      impactBurst
+      400ms
+      ease-out
+      forwards;
+  }
+  
+  @keyframes impactBurst {
+    0% {
+      transform:
+        translate(
+          -50%,
+          -50%
+        )
+        scale(0.3);
+  
+      opacity: 1;
+    }
+  
+    100% {
+      transform:
+        translate(
+          -50%,
+          -50%
+        )
+        scale(5);
+  
+      opacity: 0;
+    }
+  }
+  
+  /* =========================
+     NINJACAT
+  ========================= */
+  
+  .ninjacat-wrapper {
+    position: absolute;
+  
+    left: 50%;
+    bottom: -2%;
+  
+    width: 49%;
+  
+    max-width: 250px;
+  
+    transform: translateX(-50%);
+  
+    z-index: 22;
+  
+    pointer-events: none;
+  }
+  
+  .ninjacat {
+    display: block;
+  
+    width: 100%;
+  
+    filter:
+      drop-shadow(
+        0 0 10px
+        rgba(
+          255,
+          65,
+          190,
+          0.4
+        )
+      );
+  }
+  
+  /* =========================
+     SMALL SWIPE GLOW
+  
+     This replaces the old long
+     aiming line.
+  
+     It only appears around your
+     finger while swiping.
+  ========================= */
+  
+  .swipe-glow {
+    position: absolute;
+  
+    width: 22px;
+    height: 22px;
+  
+    transform:
+      translate(
+        -50%,
+        -50%
+      );
+  
+    border-radius: 50%;
+  
+    z-index: 70;
+  
+    pointer-events: none;
+  
+    background:
+      radial-gradient(
+        circle,
+        rgba(
+          255,
+          255,
+          255,
+          0.95
+        )
+        0%,
+  
+        rgba(
+          255,
+          90,
+          230,
+          0.75
+        )
+        25%,
+  
+        rgba(
+          150,
+          60,
+          255,
+          0.45
+        )
+        55%,
+  
+        transparent
+        75%
+      );
+  
+    box-shadow:
+      0 0 8px white,
+      0 0 16px
+        rgba(
+          255,
+          70,
+          220,
+          0.8
+        ),
+      0 0 28px
+        rgba(
+          120,
+          50,
+          255,
+          0.65
+        );
+  
+    animation:
+      swipeGlowPulse
+      0.45s
+      ease-in-out
+      infinite
+      alternate;
+  }
+  
+  .swipe-glow::after {
+    content: "";
+  
+    position: absolute;
+  
+    left: -28px;
+    top: 50%;
+  
+    width: 34px;
+    height: 5px;
+  
+    transform:
+      translateY(-50%);
+  
+    border-radius: 999px;
+  
+    background:
+      linear-gradient(
+        to right,
+        transparent,
+        rgba(
+          145,
+          55,
+          255,
+          0.25
+        ),
+        rgba(
+          255,
+          80,
+          225,
+          0.65
+        )
+      );
+  
+    filter: blur(2px);
+  }
+  
+  @keyframes swipeGlowPulse {
+    from {
+      transform:
+        translate(
+          -50%,
+          -50%
+        )
+        scale(0.85);
+  
+      opacity: 0.75;
+    }
+  
+    to {
+      transform:
+        translate(
+          -50%,
+          -50%
+        )
+        scale(1.1);
+  
+      opacity: 1;
+    }
+  }
+  
+  /* =========================
+     SHOT LAYER
+  ========================= */
+  
+  .shot-layer {
+    position: absolute;
+  
+    inset: 0;
+  
+    z-index: 90;
+  
+    pointer-events: none;
+  }
+  
+  /* =========================
+     MOVING SHURIKEN HOLDER
+  
+     The holder itself moves.
+  
+     The shuriken and its trail
+     both live inside this.
+  ========================= */
+  
+  .shuriken-holder {
+    position: absolute;
+  
+    width: 70px;
+    height: 70px;
+  
+    transform:
+      translate(
+        -50%,
+        -50%
+      );
+  
+    transition-property:
+      left,
+      top;
+  
+    transition-timing-function:
+      linear;
+  
+    pointer-events: none;
+  }
+  
+  /* =========================
+     TRAIL BEHIND SHURIKEN
+  ========================= */
+  
+  .shuriken-tail {
+    position: absolute;
+  
+    right: 42px;
+    top: 50%;
+  
+    width: 115px;
+    height: 14px;
+  
+    transform:
+      translateY(-50%);
+  
+    pointer-events: none;
+  
+    border-radius: 999px;
+  
+    background:
+      linear-gradient(
+        to left,
+  
+        rgba(
+          255,
+          255,
+          255,
+          0.9
+        )
+        0%,
+  
+        rgba(
+          255,
+          95,
+          225,
+          0.8
+        )
+        15%,
+  
+        rgba(
+          185,
+          65,
+          255,
+          0.65
+        )
+        35%,
+  
+        rgba(
+          105,
+          45,
+          255,
+          0.35
+        )
+        65%,
+  
+        transparent
+        100%
+      );
+  
+    filter:
+      blur(3px);
+  
+    opacity: 0.9;
+  
+    box-shadow:
+      0 0 8px
+        rgba(
+          255,
+          90,
+          225,
+          0.8
+        ),
+  
+      0 0 18px
+        rgba(
+          155,
+          60,
+          255,
+          0.55
+        );
+  
+    z-index: 1;
+  }
+  
+  /* =========================
+     FLYING SHURIKEN
+  ========================= */
+  
+  .flying-shuriken {
+    position: absolute;
+  
+    left: 50%;
+    top: 50%;
+  
+    width: 70px;
+    height: 70px;
+  
+    transform:
+      translate(
+        -50%,
+        -50%
+      );
+  
+    object-fit: contain;
+  
+    pointer-events: none;
+  
+    z-index: 5;
+  
+    filter:
+      drop-shadow(
+        0 0 5px
+        white
+      )
+      drop-shadow(
+        0 0 11px
+        #ff41df
+      )
+      drop-shadow(
+        0 0 19px
+        #7439ff
+      );
+  
+    animation:
+      spinShuriken
+      210ms
+      linear
+      infinite;
+  }
+  
+  /* =========================
+     SHURIKEN SPIN
+  ========================= */
+  
+  @keyframes spinShuriken {
+    from {
+      transform:
+        translate(
+          -50%,
+          -50%
+        )
+        rotate(0deg);
+    }
+  
+    to {
+      transform:
+        translate(
+          -50%,
+          -50%
+        )
+        rotate(360deg);
+    }
+  }
+  
+  /* =========================
+     SCORE TEXT
+  ========================= */
+  
+  .shot-score,
+  .perfect-text,
+  .miss-text {
+    position: absolute;
+  
+    left: 50%;
+    top: 42%;
+  
+    transform:
+      translate(
+        -50%,
+        -50%
+      );
+  
+    z-index: 120;
+  
+    pointer-events: none;
+  
+    font-weight: 1000;
+  
+    animation:
+      scorePop
+      430ms
+      ease-out
+      forwards;
+  }
+  
+  .shot-score {
+    color: white;
+  
+    font-size:
+      clamp(
+        32px,
+        9vw,
+        52px
+      );
+  
+    text-shadow:
+      0 0 5px white,
+      0 0 15px #ff44dd;
+  }
+  
+  /* =========================
+     PERFECT BULLSEYE
+  ========================= */
+  
+  .perfect-text {
+    white-space: nowrap;
+  
+    color: #fff15b;
+  
+    font-size:
+      clamp(
+        32px,
+        9vw,
+        52px
+      );
+  
+    text-shadow:
+      0 0 5px white,
+      0 0 14px #ff9a34,
+      0 0 28px #ff38c7;
+  }
+  
+  /* =========================
+     MISS
+  ========================= */
+  
+  .miss-text {
+    color: #ff5353;
+  
+    font-size:
+      clamp(
+        28px,
+        8vw,
+        46px
+      );
+  
+    text-shadow:
+      0 0 10px #ff2e76;
+  }
+  
+  @keyframes scorePop {
+    0% {
+      transform:
+        translate(
+          -50%,
+          -20%
+        )
+        scale(0.45);
+  
+      opacity: 0;
+    }
+  
+    35% {
+      transform:
+        translate(
+          -50%,
+          -60%
+        )
+        scale(1.22);
+  
+      opacity: 1;
+    }
+  
+    100% {
+      transform:
+        translate(
+          -50%,
+          -110%
+        )
+        scale(1);
+  
+      opacity: 0;
+    }
+  }
+  
+  /* =========================
+     GAME OVER
+  ========================= */
+  
+  .gameover-screen {
+    justify-content:
+      flex-start;
+  
+    padding-top: 12%;
+  
+    background:
+      rgba(
+        5,
+        2,
+        13,
+        0.45
+      );
+  
+    backdrop-filter:
+      blur(2px);
+  }
+  
+  .gameover-title {
+    font-size:
+      clamp(
+        40px,
+        13vw,
+        70px
+      );
+  
+    font-weight: 1000;
+  
+    color: white;
+  
+    text-shadow:
+      0 0 6px white,
+      0 0 16px #ff43dc,
+      0 0 30px #7f36ff;
+  }
+  
+  .final-score-label {
+    margin-top: 28px;
+  
+    color: #e9c7ff;
+  
+    font-size: 13px;
+  
+    font-weight: 900;
+  
+    letter-spacing: 3px;
+  }
+  
+  .final-score {
+    margin-top: 3px;
+  
+    color: #fff35e;
+  
+    font-size:
+      clamp(
+        54px,
+        17vw,
+        92px
+      );
+  
+    font-weight: 1000;
+  
+    text-shadow:
+      0 0 9px #ff913b,
+      0 0 20px #ff32b5;
+  }
+  
+  /* =========================
+     GAME OVER STATS
+  ========================= */
+  
+  .stats-panel {
+    width:
+      min(
+        88%,
+        360px
+      );
+  
+    margin:
+      28px
+      0
+      25px;
+  
+    padding:
+      18px
+      20px;
+  
+    border:
+      2px solid
+      rgba(
+        255,
+        75,
+        218,
+        0.55
+      );
+  
+    border-radius: 18px;
+  
+    background:
+      rgba(
+        12,
+        4,
+        24,
+        0.8
+      );
+  }
+  
+  .stat-row {
+    display: flex;
+  
+    justify-content:
+      space-between;
+  
+    padding: 8px 0;
+  
+    color: #e8d8f4;
+  
+    font-size: 14px;
+  
+    font-weight: 800;
+  
+    border-bottom:
+      1px solid
+      rgba(
+        255,
+        255,
+        255,
+        0.08
+      );
+  }
+  
+  .stat-row:last-child {
+    border-bottom: none;
+  }
+  
+  .stat-row strong {
+    color: white;
+  
+    font-size: 17px;
+  }
+  
+  /* =========================
+     GAME OVER BUTTONS
+  ========================= */
+  
+  .gameover-screen .play-button {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  
+  .menu-button {
+    min-width: 170px;
+  
+    padding: 11px 20px;
+  
+    border:
+      1px solid
+      rgba(
+        255,
+        255,
+        255,
+        0.45
+      );
+  
+    border-radius: 12px;
+  
+    background:
+      rgba(
+        5,
+        2,
+        16,
+        0.75
+      );
+  
+    color: white;
+  
+    font-size: 14px;
+  
+    font-weight: 900;
+  
+    letter-spacing: 1.5px;
+  
+    cursor: pointer;
+  }
+  
+  .menu-button:active {
+    transform: scale(0.96);
+  }
+  
+  /* =========================
+     MOBILE
+  ========================= */
+  
+  @media (max-width: 600px) {
+  
+    .game-arena {
+      width: 100vw;
+      height: 100dvh;
+  
+      max-width: none;
+  
+      aspect-ratio: auto;
+    }
+  
+    .hud {
+      top:
+        max(
+          12px,
+          env(
+            safe-area-inset-top
+          )
+        );
+    }
+  
+    .target-wrapper {
+      width: 29%;
+    }
+  
+    .ninjacat-wrapper {
+      width: 51%;
+  
+      bottom: -1%;
+    }
+  
+    .shuriken-holder {
+      width: 64px;
+      height: 64px;
+    }
+  
+    .flying-shuriken {
+      width: 64px;
+      height: 64px;
+    }
+  
+    .shuriken-tail {
+      right: 40px;
+  
+      width: 100px;
+      height: 12px;
+    }
+  }
